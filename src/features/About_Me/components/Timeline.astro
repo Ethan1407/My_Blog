@@ -43,8 +43,8 @@ const nowIndex = nowIndexRaw === -1 ? processedEvents.length : nowIndexRaw;
 ---
 <div class="relative">
 <h2 class="text-3xl font-bold mb-10 md:mb-16 tracking-widest text-white">Timeline</h2>
-<div class="absolute left-4 md:left-[10.5rem] top-20 md:top-24 bottom-10 w-[2px] bg-white opacity-50 z-0"></div>
-<div class="space-y-10 md:space-y-16 relative">
+<div class="absolute left-4 md:left-[10.5rem] top-20 md:top-24 bottom-5 w-[2px] bg-white opacity-50 z-0"></div>
+<div class="space-y-10 md:space-y-16 relative [&>*:last-child]:mb-0 [&>*:last-child>*:last-child]:mb-0">
 {processedEvents.map((evt, index) => (
 <>
 {index === nowIndex && (
@@ -121,7 +121,6 @@ const nowIndex = nowIndexRaw === -1 ? processedEvents.length : nowIndexRaw;
 </div>
 )}
 </div>
-<div class="h-16 md:h-40"></div>
 </div>
 
 <script>
