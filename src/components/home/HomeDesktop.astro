@@ -12,13 +12,13 @@ const latestPost = [...projectEntries].sort((a, b) => {
   return parseProjectDate(b.data.date) - parseProjectDate(a.data.date);
 })[0];
 ---
-<section class="relative min-h-[calc(100dvh-64px)] lg:min-h-[calc(100vh-80px)] flex flex-col items-center justify-center pt-8 lg:pt-16 pb-12 px-5 lg:px-8 bg-transparent overflow-hidden">
+<section class="relative min-h-[calc(100dvh-64px)] lg:min-h-[calc(100vh-80px)] flex flex-col items-center justify-center pt-8 pb-12 lg:py-8 px-5 lg:px-8 bg-transparent overflow-hidden">
 <div class="z-10 text-center animate-fade-in-down">
-<h1 class="text-[clamp(3rem,15vw,4.5rem)] md:text-9xl font-black tracking-tighter text-white uppercase">
+<h1 class="hero-title text-[clamp(3rem,15vw,4.5rem)] md:text-9xl font-black tracking-tighter text-white uppercase">
 I'M <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600 drop-shadow-[0_0_20px_rgba(59,130,246,0.4)]">ETHAN</span>
 </h1>
 </div>
-<div class="relative z-10 w-80 max-w-full md:w-[750px] animate-astronaut-float mb-10 md:mb-16">
+<div class="relative z-10 w-80 max-w-full md:w-[750px] hero-img animate-astronaut-float mb-10 md:mb-16 lg:mb-12">
 <Image src={astronautImg} alt="Floating Astronaut" class="w-full h-auto drop-shadow-[0_0_80px_rgba(59,130,246,0.3)]" />
 <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 md:w-[600px] md:h-[600px] bg-blue-600/10 rounded-full blur-[150px] -z-10"></div>
 </div>
@@ -38,4 +38,12 @@ I'M <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to
 .animate-astronaut-float { animation: astronaut-float 12s ease-in-out infinite; }
 .animate-fade-in-down { animation: fadeInDown 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
 @keyframes fadeInDown { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: translateY(0); } }
+</style><style>
+/* 寬螢幕：標題與太空人依「畫面高度」縮放，填滿導覽列以下的空間，避免上下大片留白。
+   太空人高度 = 畫面高 - 導覽列 80 - 上下內距 64 - 標題 17vh - 圖片下方間距 48 - Latest Project 按鈕約 64；
+   寬度再乘上圖片的寬高比 1200:380。 */
+@media (min-width: 1024px) {
+  .hero-title { font-size: clamp(8rem, 17vh, 15rem); line-height: 1; }
+  .hero-img { width: min(94vw, calc((100vh - 80px - 64px - 17vh - 48px - 64px) * 1200 / 380)); }
+}
 </style>
