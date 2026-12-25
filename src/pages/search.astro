@@ -35,7 +35,7 @@ const allSearchableContent = [...projectEntries, ...jsonEntries];
         <p id="result-count" class="text-gray-400 text-sm md:text-lg mt-2 md:mt-4"></p>
       </header>
 
-      <div id="search-results-list" class="space-y-5 md:space-y-12">
+      <div id="search-results-list" class="space-y-5 md:space-y-12 [&_.project-card]:mb-0">
         {allSearchableContent.map(item => (
           <div 
             class="search-item-box hidden" 
