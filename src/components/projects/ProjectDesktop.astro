@@ -7,9 +7,9 @@ import { Image } from 'astro:assets';
 import { tagLabel } from '@/utils/tags';
 import PostLinkPreview from './PostLinkPreview.astro';
 ---
-<div class="max-w-[1600px] mx-auto w-full flex flex-col lg:flex-row gap-8 xl:gap-20 p-5 md:p-12 lg:pb-0 relative lg:overflow-hidden lg:h-[calc(100vh-80px)]">
+<div class="max-w-[1600px] mx-auto w-full flex flex-col lg:flex-row gap-8 xl:gap-20 p-5 md:p-12 lg:py-0 relative lg:overflow-hidden lg:h-[calc(100vh-80px)]">
 <MobileDrawer class="lg:w-[280px] shrink-0">
-<div class="lg:sticky lg:top-24 toc-scroll custom-scrollbar">
+<div class="lg:sticky lg:top-36 toc-scroll custom-scrollbar">
 <h2 class="text-gray-500 font-bold text-xs uppercase tracking-[0.2em] mb-8 border-b border-white/5 pb-2">Contents</h2>
 <nav><ul class="space-y-5" id="toc-list">
 {filteredHeadings.map((h) => (
@@ -25,7 +25,7 @@ import PostLinkPreview from './PostLinkPreview.astro';
 </div>
 </div>
 </MobileDrawer>
-<main data-toc-root class="flex-1 min-w-0 max-w-4xl flex flex-col lg:pl-24 lg:overflow-y-auto hide-scrollbar">
+<main data-toc-root class="flex-1 min-w-0 max-w-4xl flex flex-col lg:pl-24 lg:pt-12 lg:overflow-y-auto hide-scrollbar">
 <header class="mb-8 lg:mb-16 border-b border-white/10 pb-6 lg:pb-10">
 <h1 class="text-3xl lg:text-5xl font-extrabold mb-4 lg:mb-8 text-white tracking-tight leading-tight lg:leading-tight">{entry.data.title}</h1>
 <div class="flex flex-wrap gap-x-4 gap-y-2 lg:gap-6 text-gray-400 text-sm lg:text-lg">
