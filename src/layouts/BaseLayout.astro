@@ -16,6 +16,54 @@ const { title } = Astro.props;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <script is:inline defer src="https://my-analytics-azure.vercel.app/script.js" data-website-id="01b95064-1a99-4877-ba10-d97a3f5ce520"></script>
+    <script is:inline>
+      // 停留時間追蹤：記錄使用者「實際看著這頁」的秒數（切到別的分頁不算）與最大捲動深度，
+      // 在第一次離開頁面（關閉、跳頁、切走分頁或 App）時送一筆 page-time 事件到 Umami 的 properties。
+      (function () {
+        var activeMs = 0;
+        var since = document.visibilityState === 'visible' ? performance.now() : null;
+        var maxScroll = -1; // -1 = 從沒捲動過
+        var sent = false;
+
+        // 版型是 body 固定高度、內層容器在捲動，所以用 capture 接住任何元素的 scroll，取捲最深的比例
+        document.addEventListener('scroll', function (e) {
+          var el = e.target === document ? document.scrollingElement : e.target;
+          if (!el || !el.scrollHeight || el.scrollHeight <= el.clientHeight) return;
+          var r = Math.min(1, (el.scrollTop + el.clientHeight) / el.scrollHeight);
+          if (r > maxScroll) maxScroll = r;
+        }, { capture: true, passive: true });
+
+        function bucket(s) {
+          if (s < 10) return '0-10 秒';
+          if (s < 30) return '10-30 秒';
+          if (s < 60) return '30-60 秒';
+          if (s < 180) return '1-3 分';
+          if (s < 600) return '3-10 分';
+          return '10 分以上';
+        }
+
+        function send() {
+          if (since !== null) { activeMs += performance.now() - since; since = null; }
+          if (sent || !window.umami) return;
+          sent = true;
+          var seconds = Math.round(activeMs / 1000);
+          var path;
+          try { path = decodeURIComponent(location.pathname); } catch (e) { path = location.pathname; }
+          window.umami.track('page-time', {
+            path: path,
+            seconds: seconds,
+            duration: bucket(seconds),
+            scroll: maxScroll < 0 ? '未捲動' : Math.round(maxScroll * 100) + '%',
+          });
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden') send();
+          else if (since === null) since = performance.now();
+        });
+        window.addEventListener('pagehide', send);
+      })();
+    </script>
   </head>
   
   <body class="bg-transparent text-white font-['Inter',sans-serif] h-dvh overflow-hidden selection:bg-blue-500/30">
