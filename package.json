@@ -4,9 +4,11 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "predev": "node scripts/ensure-satteri-wasm.mjs",
     "start": "astro dev",
+    "prestart": "node scripts/ensure-satteri-wasm.mjs",
     "check:images": "node scripts/check-images.mjs",
-    "prebuild": "npm run check:images",
+    "prebuild": "node scripts/ensure-satteri-wasm.mjs && npm run check:images",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
